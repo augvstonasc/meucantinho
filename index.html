@@ -609,17 +609,17 @@ function listen(){if(chan)sb.removeChannel(chan);
  chan=sb.channel('docs-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'user_id=eq.'+user.id},p=>{const r=p.new;if(r&&r.id){applyRow(r);saveLocal();render()}}).subscribe()}
 function resetLocal(){S=blank();queue=[];since='';[K,QK,SK,UK,K+'.draft'].forEach(k=>lsSet(k,null));IMGOK.clear();IMG.clear();try{caches.delete(FOTOS)}catch(e){}render()}
 function startUser(u){if(user&&user.id===u.id)return;const last=lsGet(UK);if(last&&last!==u.id)resetLocal();user=u;lsSet(UK,u.id);lsSet(SOLO,null);gate(null);listen();sync()}
-function endUser(){if(chan)sb.removeChannel(chan);chan=null;user=null;resetLocal();gate('entrar')}
+function endUser(){if(chan)sb.removeChannel(chan);chan=null;user=null;resetLocal();st('Salvo só neste aparelho.');renderAccount()}
 async function boot(){
- if(!sb){st('Salvo só neste aparelho. Configure o Supabase em config.js para sincronizar.');renderAccount();return}
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ if(!sb){st('Salvo só neste aparelho.');renderAccount();return}
  sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>{if(ev==='PASSWORD_RECOVERY'){gate('nova');return}const u=s&&s.user;if(u)startUser(u);else if(ev==='SIGNED_OUT'&&user)endUser()},0)});
  let s=null;try{s=(await sb.auth.getSession()).data.session}catch(e){}
  if(s&&s.user)startUser(s.user);
  else if(lsGet(UK)&&!navigator.onLine)st('Sem internet: usando o que está no aparelho.');
- else if(!lsGet(SOLO))gate('entrar');
- else st('Salvo só neste aparelho. Entre na aba Eu para sincronizar.');
+ else st('Salvo só neste aparelho.');
  renderAccount()}
-addEventListener('online',()=>{if(user)sync();else if(sb&&lsGet(UK))sb.auth.getSession().then(r=>{const u=r.data.session&&r.data.session.user;if(u)startUser(u);else gate('entrar')})});
+addEventListener('online',()=>{if(user)sync();else if(sb&&lsGet(UK))sb.auth.getSession().then(r=>{const u=r.data.session&&r.data.session.user;if(u)startUser(u)})});
 addEventListener('offline',()=>st('Sem internet: o que você salvar fica no aparelho e sobe depois.'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user)sync()});
 
@@ -801,7 +801,7 @@ function render(){
  renderAccount();hydrate();
 }
 function renderAccount(){const t=$('#acT');if(!t)return;
- t.textContent=!sb?'O Supabase ainda não foi configurado (config.js), então tudo fica só neste aparelho.':user?`Conectado como ${user.email||'você'}. ${$('#st').textContent||''}`:'Você está usando sem conta: tudo fica só neste aparelho. Entre para sincronizar com o celular e o computador (o que já está aqui vai junto).';
+ t.textContent=!sb?'O Supabase ainda não foi configurado (config.js), então tudo fica só neste aparelho.':user?`Conectado como ${user.email||'você'}. ${$('#st').textContent||''}`:'Tudo fica salvo só neste aparelho, sem login. Se um dia quiser usar em outro aparelho, dá pra entrar numa conta aqui (o que já está salvo vai junto). Faça um backup de vez em quando.';
  $('#acIn').hidden=!sb||!!user;$('#acOut').hidden=!user;$('#acSync').hidden=!user}
 
 /* gráfico de peso */
