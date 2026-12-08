@@ -3,6 +3,6 @@
    Essa chave é pública por natureza: quem protege seus dados são as regras (RLS) do supabase.sql.
    Enquanto estiver com COLE_AQUI, o app funciona só neste aparelho. */
 window.CANTINHO = {
-  url: 'COLE_AQUI_A_PROJECT_URL',   // ex.: https://abcdefghijklmnop.supabase.co
-  key: 'COLE_AQUI_A_CHAVE_ANON'     // ex.: eyJhbGciOi...  ou  sb_publishable_...
+  url: 'https://bnhkvwanklgjniqvthmn.supabase.co',   // ex.: https://abcdefghijklmnop.supabase.co
+  key: 'sb_publishable_zGVKxG0TYrB-NuMnrWtrJw_iMRfhxMm'     // ex.: eyJhbGciOi...  ou  sb_publishable_...
 };
