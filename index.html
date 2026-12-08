@@ -666,6 +666,49 @@ h2::before{display:none}
 .lrow svg{width:28px;height:28px}
 @media(max-width:380px){.tl{flex-direction:column;align-items:flex-start;gap:8px}}
 </style>
+<style>
+/* celular: leitura e toque */
+body{-webkit-text-size-adjust:100%}
+.hint,.sub,.empty,.li small,.sk small,.tile .hint,.ent .meta,.nx ul,.tl small{opacity:.8}
+.btn,.tm,.tags,.seg a,.chip,.stc,.rw small,.tile em,.skn small{font-family:'M PLUS 1p',sans-serif;font-weight:700;letter-spacing:0}
+.btn{font-size:16px;min-height:50px;padding:0 22px}
+.chip{min-height:44px;font-size:16px;padding:0 16px}
+.in{font-size:17px;min-height:50px}
+select.in{min-height:50px}
+.x{width:48px;height:48px}
+.lbl{font-size:16px}
+.card>h2,.card .bar h2{font-size:19px}
+.sbox{background:var(--p,#fff);color:var(--b,#24324d);border-radius:26px 26px 0 0;padding:12px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 34px rgba(20,30,60,.25)}
+.sbox::before{content:"";display:block;width:46px;height:5px;border-radius:9px;background:color-mix(in srgb,var(--b,#24324d) 25%,transparent);margin:0 auto 14px}
+.sheet{background:rgba(20,28,50,.55)}
+.pre button{min-height:50px;font-size:15px}
+.cols{gap:12px}.cols label{font-size:16px}.cols input{width:58px;height:50px}
+#sheet .row .btn{flex:1}
+@media(max-width:520px){
+ .view{padding-left:12px;padding-right:12px}
+ .wrap{gap:16px}
+ h1{font-size:30px}
+ .sub{margin-top:-10px;font-size:15px}
+ .card{padding:18px 15px;border-radius:24px}
+ .retro{padding:16px;box-shadow:6px 6px 0 color-mix(in srgb,var(--b) 20%,transparent)}
+ .cb{width:50px;height:50px}.cb.av{width:58px;height:58px}
+ .top{padding-left:12px;padding-right:12px}
+ form .g2,.card>.g2,#wForm{grid-template-columns:minmax(0,1fr)}
+ .li{grid-template-columns:3.9em minmax(0,1fr) auto;gap:10px}
+ .drops{gap:4px}.drops button{width:34px;height:40px}
+ .rws{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .rw{min-height:112px;padding:8px 4px}
+ .scs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .tiles{gap:8px}.tile{padding:10px}
+ .seg{bottom:calc(80px + env(safe-area-inset-bottom));padding:5px}.seg a{min-height:46px;font-size:15px}
+ .tabs a{min-height:52px}
+ .msg p.say2{font-size:19px}
+ .nx{grid-template-columns:minmax(0,1fr)}
+ .wish{grid-template-columns:minmax(0,1fr) auto 44px}
+ .hb2{grid-template-columns:2.6em minmax(0,1fr)}.hb2 em{grid-column:2}
+ .dnav b{font-size:16px}
+}
+</style>
 <nav class="seg" id="seg" hidden aria-label="Seções"></nav>
 <nav class="tabs" id="tabs">
  <a href="#inicio" data-g="inicio" aria-label="Início"><span data-i="home"></span></a>
@@ -1452,11 +1495,11 @@ const TT={inicio:'Cores do início',rotina:'Cores da rotina',diario:'Cores do di
 function sheetUI(){const c=draft.colors[sh];$('#shT').textContent=TT[sh];$('#shN').textContent=isNight()?'À noite essas cores ganham uma versão escurinha automaticamente.':'';
  $('#pre').innerHTML=PAL.map((p,i)=>`<button data-pre="${i}"><i><b style="background:${p.a}"></b><b style="background:${p.p}"></b><b style="background:${p.b}"></b><b style="background:${p.c}"></b></i>${p.n}</button>`).join('');
  $('#cols').innerHTML='apbc'.split('').map(k=>`<label><input type="color" data-ck="${k}" value="${esc(c[k])}">${LB[k]}</label>`).join('');
- setVars($('.sbox'),c)}
+ setVars($('#sheet .sbox'),c)}
 function openSheet(k){sh=k;draft=clone(S.cfg);sheetUI();$('#sheet').hidden=false;paint();$('#shOk').focus()}
 $$('.gear[data-gear]').forEach(b=>b.onclick=()=>openSheet(b.dataset.gear));
 $('#pre').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;draft.colors[sh]={...PAL[+b.dataset.pre]};sheetUI();paint()});
-$('#cols').addEventListener('input',e=>{const k=e.target.dataset.ck;if(!k)return;draft.colors[sh]={...draft.colors[sh],[k]:e.target.value,n:'Minha'};setVars($('.sbox'),draft.colors[sh]);paint()});
+$('#cols').addEventListener('input',e=>{const k=e.target.dataset.ck;if(!k)return;draft.colors[sh]={...draft.colors[sh],[k]:e.target.value,n:'Minha'};setVars($('#sheet .sbox'),draft.colors[sh]);paint()});
 function closeSheet(){$('#sheet').hidden=true;const d=draft;draft=null;if(JSON.stringify(d)!==JSON.stringify(S.cfg))act('set','config',d);else render()}
 $('#shOk').onclick=closeSheet;
 $('#shReset').onclick=()=>{draft.colors[sh]={...DEF.colors[sh]};sheetUI();paint()};
