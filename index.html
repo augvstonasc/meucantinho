@@ -225,10 +225,7 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
    <a class="card" href="#rotina" style="color:inherit;text-decoration:none"><h2>Sono</h2><p class="big" id="hSl">—</p><p class="hint" id="hSl2">última noite</p></a>
   </div>
   <a class="card" href="#diario" style="color:inherit;text-decoration:none" id="hLast"></a>
-  <p class="sect">Atalhos</p>
-  <div class="tiles2" id="hTiles"></div>
-  <div class="lrow"><a href="#eu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3c-1 1.5-2.4 2-4 2s-3-.5-4-2z"/></svg><span>Roupas</span></a><a href="#cenario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg><span>Cenário</span></a><a href="#diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 2-2h11v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 2h11v-4"/></svg><span>Diário</span></a></div>
-  <p class="hint" id="st" style="text-align:center"></p>
+  <p class="hint" id="st" hidden></p>
  </div>
 </section>
 
@@ -1317,7 +1314,7 @@ const SUBT={rotina:'Água, hábitos, sono e humor, com resumo e sequências.',di
 const TILES=[['rotina','check','Rotina','Água, hábitos e sono'],['comida','bowl','Comida','Refeições e peso'],['diario','book','Diário','Como foi o seu dia'],['agenda','cal','Agenda','Lembretes e tarefas'],['sonhos','star','Sonhos','Moodboard e desejos'],['cenario','scene','Cenário','Onde o boneco está'],['eu','gift','Presentes','Roupas e itens do quarto'],['rotina','chart','Resumo','Semana, mês e sequências']];
 const tilesHTML=()=>TILES.map(([h,i,t,d])=>`<a class="retro tl" href="#${h}">${ic(i,42)}<span><b>${t}</b><small>${d}</small></span></a>`).join('');
 $$('.view').forEach(v=>{const id=v.id.slice(2),b=v.querySelector('.wrap>.bar');if(b&&SUBT[id])b.insertAdjacentHTML('afterend',`<p class="sub">${SUBT[id]}</p>`)});
-$('#hTiles').innerHTML=tilesHTML();$('#menuL').innerHTML=tilesHTML().replace('<a class="retro tl" href="#rotina">','<a class="retro tl" href="#inicio">'+ic('home',42)+'<span><b>Início</b><small>O quartinho e o seu dia</small></span></a><a class="retro tl" href="#rotina">');
+$('#menuL').innerHTML=tilesHTML().replace('<a class="retro tl" href="#rotina">','<a class="retro tl" href="#inicio">'+ic('home',42)+'<span><b>Início</b><small>O quartinho e o seu dia</small></span></a><a class="retro tl" href="#rotina">');
 $('#menuB').onclick=()=>{$('#menu').hidden=false;setVars($('#menu .sbox'),colOf(cur));$('#menuX').focus()};
 $('#menuX').onclick=()=>$('#menu').hidden=true;
 $('#menu').addEventListener('click',e=>{if(e.target.id==='menu'||e.target.closest('a'))$('#menu').hidden=true});
