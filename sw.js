@@ -1,6 +1,6 @@
 /* Service worker do Meu cantinho.
    Ao publicar uma versão nova, troque o número em V para todo mundo receber a atualização. */
-const V = 'cantinho-v5';
+const V = 'cantinho-v6';
 const FONTES = 'cantinho-fontes';
 const FOTOS = 'cantinho-fotos'; // fotos do moodboard, guardadas pela própria página
 const SHELL = [
